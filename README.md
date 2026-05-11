@@ -16,9 +16,9 @@ This repository contains the Frontend source code for the "Dawai" application, b
 
 •API Integration: Secure communication with a remote Backend server to send images (Multipart Requests) and receive JSON medical data
 
-•State Management: Utilizes the Provider package to manage application state and maintain a history of scanned medications.•Authentication Flow: Secure User 
+•State Management: Utilizes the Provider package to manage application state and maintain a history of scanned medications.
 
-Login, Registration, and Password Recovery (OTP-based) system.
+•Authentication Flow: Secure User Login, Registration, and Password Recovery (OTP-based) system.
 
 •Authentication Flow: Secure User Login, Registration, and Password Recovery (OTP-based) system.
 

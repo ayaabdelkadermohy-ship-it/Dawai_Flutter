@@ -20,7 +20,6 @@ This repository contains the Frontend source code for the "Dawai" application, b
 
 •Authentication Flow: Secure User Login, Registration, and Password Recovery (OTP-based) system.
 
-•Authentication Flow: Secure User Login, Registration, and Password Recovery (OTP-based) system.
 
 🛠 Tech Stack
 

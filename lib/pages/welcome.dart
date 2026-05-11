@@ -10,7 +10,6 @@ class welcome extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      // أضفنا SingleChildScrollView هنا لجعل الصفحة قابلة للتمرير
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -77,7 +76,7 @@ class welcome extends StatelessWidget {
                 ),
               ),
             ),
-            // أضفت مسافة بسيطة في الأسفل لضمان عدم التصاق العناصر بنهاية الشاشة عند التمرير
+
             const SizedBox(height: 20,),
           ],
         ),

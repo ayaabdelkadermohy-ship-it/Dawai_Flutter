@@ -20,10 +20,8 @@ class _LoginState extends State<Login> {
   bool _isObscure = true;
   bool _isLoading = false;
 
-  // رابط الباك آند الأساسي
   final String baseUrl = "https://dawai-backend-production-546b.up.railway.app";
 
-  // دالة تسجيل الدخول اليدوي
   Future<void> loginToApi() async {
     final String targetEmail = emailController.text.trim();
     final String targetPassword = passwordController.text;
@@ -51,7 +49,6 @@ class _LoginState extends State<Login> {
         final responseData = jsonDecode(response.body);
         final prefs = await SharedPreferences.getInstance();
 
-        // حفظ الـ user_id القادم من الباك آند
         if (responseData.containsKey('user_id')) {
           String userId = responseData['user_id'].toString();
           await prefs.setString('userId', userId);
@@ -62,7 +59,6 @@ class _LoginState extends State<Login> {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text("تم تسجيل الدخول بنجاح"), backgroundColor: Colors.green),
           );
-          // الانتقال للصفحة الرئيسية
           Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const dawae()));
         }
       } else {
@@ -155,7 +151,6 @@ class _LoginState extends State<Login> {
 
             const SizedBox(height: 10),
 
-            // زر سجل دخول
             GestureDetector(
               onTap: _isLoading ? null : () => loginToApi(),
               child: Container(

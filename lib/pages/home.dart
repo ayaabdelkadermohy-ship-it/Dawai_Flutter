@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:permission_handler/permission_handler.dart';
-
 import 'favorite_provider.dart';
 import 'chatbot.dart';
 import 'Login.dart';
@@ -124,7 +123,6 @@ class _homeState extends State<home> {
   Future<void> openSmartCamera() async {
     var status = await Permission.camera.request();
     if (status.isGranted) {
-      // تشغيل الصوت فوراً عند الضغط
       await flutterTts.setLanguage("ar");
       await flutterTts.speak("قم بتصوير علبة الدواء للتعرف عليها فوراً");
 
@@ -329,7 +327,6 @@ class _homeState extends State<home> {
   }
 }
 
-// --- صفحة عرض النتيجة ---
 class ResultPage extends StatefulWidget {
   final String nameAR, uses, sideEffects;
   final File? scannedImage;
@@ -446,7 +443,6 @@ class _ResultPageState extends State<ResultPage> {
   }
 }
 
-// --- كلاس الكاميرا البسيطة ---
 class SmartScannerScreen extends StatefulWidget {
   final CameraDescription camera;
   const SmartScannerScreen({super.key, required this.camera});

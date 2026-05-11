@@ -34,10 +34,10 @@ class _dawaeState extends State<dawae> {
         body: _pages[_currentIndex],
 
         bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _currentIndex, // لإظهار أي أيقونة هي النشطة حالياً
+          currentIndex: _currentIndex,
           onTap: (index) {
             setState(() {
-              _currentIndex = index; // تغيير الصفحة عند الضغط
+              _currentIndex = index;
             });
           },
           type: BottomNavigationBarType.fixed,

@@ -4,10 +4,10 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'Login.dart';
 
-// الرابط الموحد للباك إيند
+
 const String baseUrl = "https://dawai-backend-production-546b.up.railway.app";
 
-// دالة مساعدة لتصميم الحقول بشكل احترافي
+
 InputDecoration customInputDecoration(String hint, IconData icon) {
   return InputDecoration(
     hintText: hint,
@@ -31,7 +31,7 @@ InputDecoration customInputDecoration(String hint, IconData icon) {
   );
 }
 
-// --- 1. صفحة إدخال البريد الإلكتروني ---
+
 class ForgotPasswordPage extends StatefulWidget {
   const ForgotPasswordPage({super.key});
 
@@ -121,7 +121,6 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
   }
 }
 
-// --- 2. صفحة إدخال رمز التحقق OTP ---
 class OTPVerificationPage extends StatefulWidget {
   final String email;
   const OTPVerificationPage({super.key, required this.email});
@@ -146,7 +145,7 @@ class _OTPVerificationPageState extends State<OTPVerificationPage> {
 
       if (response.statusCode == 200) {
         if (mounted) {
-          // نقوم بتمرير الـ OTP للصفحة التالية لاستخدامه في الطلب الأخير
+
           Navigator.push(context, MaterialPageRoute(
             builder: (context) => ResetPasswordPage(
               email: widget.email,
@@ -211,10 +210,10 @@ class _OTPVerificationPageState extends State<OTPVerificationPage> {
   }
 }
 
-// --- 3. صفحة تعيين كلمة السر الجديدة ---
+
 class ResetPasswordPage extends StatefulWidget {
   final String email;
-  final String otp; // أضفنا متغير لاستقبال الـ OTP
+  final String otp;
   const ResetPasswordPage({super.key, required this.email, required this.otp});
 
   @override
@@ -246,7 +245,7 @@ class _ResetPasswordPageState extends State<ResetPasswordPage> {
           "email": widget.email,
           "otp": widget.otp,
           "newPassword": newPasswordController.text,
-          "confirmPassword": confirmPasswordController.text // أضفنا حقل تأكيد كلمة السر للباك آند
+          "confirmPassword": confirmPasswordController.text
         }),
       );
 

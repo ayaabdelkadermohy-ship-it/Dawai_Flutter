@@ -204,7 +204,6 @@ class _alarmState extends State<alarm> {
           const Divider(thickness: 1, endIndent: 50, indent: 50),
           TimePickerSpinnerPopUp(
             mode: CupertinoDatePickerMode.time,
-            // التعديل هنا: نستخدم المتغير المخزن بدلاً من الوقت الحالي دائماً
             initTime: _selectedTime,
             timeFormat: 'HH:mm',
             textStyle: GoogleFonts.lalezar(fontSize: 45, color: const Color(0xff134E5E)),

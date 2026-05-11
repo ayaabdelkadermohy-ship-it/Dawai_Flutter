@@ -88,7 +88,6 @@ class favorite extends StatelessWidget {
             ],
           ),
 
-          // 2. قائمة الأدوية
           Expanded(
             child: favoriteItems.isEmpty
                 ? _buildEmptyState()
@@ -98,18 +97,16 @@ class favorite extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               itemBuilder: (context, index) {
                 final med = favoriteItems[index];
-                // تغليف الكارت بـ GestureDetector للضغط
                 return GestureDetector(
                   onTap: () {
-                    // الانتقال لصفحة النتائج عند الضغط
                     Navigator.push(
                       context,
                       MaterialPageRoute(
                         builder: (context) => ResultPage(
                           nameAR: med.name,
-                          uses: med.reason, // في الهيستوري والبروفايدر uses مخزن في reason
+                          uses: med.reason,
                           sideEffects: med.sideEffects ?? "غير متوفرة",
-                          scannedImage: null, // لا توجد صورة في المفضلة عادةً
+                          scannedImage: null,
                         ),
                       ),
                     );

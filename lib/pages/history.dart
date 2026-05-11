@@ -25,13 +25,10 @@ class _historyState extends State<history> {
   @override
   void initState() {
     super.initState();
-    // تحميل القديم من الموبايل فوراً لسرعة العرض
     _loadLocalHistory();
-    // جلب الجديد من السيرفر وتحديث الذاكرة
     _fetchHistoryFromServer();
   }
 
-  // تحميل من ذاكرة الموبايل
   Future<void> _loadLocalHistory() async {
     final prefs = await SharedPreferences.getInstance();
     final String? localData = prefs.getString('local_history');
@@ -54,7 +51,6 @@ class _historyState extends State<history> {
     }
   }
 
-  // حفظ في ذاكرة الموبايل
   Future<void> _saveHistoryLocally(List<MedicationRecord> historyList) async {
     final prefs = await SharedPreferences.getInstance();
     List<Map<String, String>> dataToSave = historyList.map((med) => {
@@ -67,7 +63,6 @@ class _historyState extends State<history> {
     await prefs.setString('local_history', json.encode(dataToSave));
   }
 
-  // جلب من السيرفر
   Future<void> _fetchHistoryFromServer() async {
     if (!mounted) return;
     try {
@@ -97,7 +92,6 @@ class _historyState extends State<history> {
               dateTime: item['date_time'] ?? "",
             ));
           }
-          // حفظ النسخة الجديدة محلياً بعد جلبها من السيرفر
           _saveHistoryLocally(provider.history);
         }
       }
@@ -117,7 +111,6 @@ class _historyState extends State<history> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<FavoriteProvider>(context);
-    // Reversed لعرض الأحدث فوق
     final allHistory = provider.history.reversed.toList();
 
     final filteredHistory = allHistory
@@ -149,8 +142,6 @@ class _historyState extends State<history> {
     );
   }
 
-  // ... (بقية دوال الـ UI مثل _buildCreativeHeader و _buildHistoryCard تبقى كما هي في كودك الأصلي)
-  // سأختصر الكود هنا لسهولة القراءة، تأكدي من إبقاء دوال التصميم كما هي لديكِ.
 
   Widget _buildCreativeHeader(BuildContext context) {
     return Stack(

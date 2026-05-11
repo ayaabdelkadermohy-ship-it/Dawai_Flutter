@@ -34,7 +34,7 @@ class _SignUpState extends State<SignUp> {
       isLoading = true;
     });
 
-    // تم تعديل الرابط بإضافة /signup
+
     const String apiUrl = "https://dawai-backend-production-546b.up.railway.app/register";
 
     try {
@@ -48,7 +48,7 @@ class _SignUpState extends State<SignUp> {
           "phone": phone.text.trim(),
           "password": password.text,
           "confirm_password": confirmPassword.text,
-          // غالباً الباك إيند لا يحتاج confirmPassword، فقط password
+
         }),
       );
 
@@ -70,7 +70,7 @@ class _SignUpState extends State<SignUp> {
           );
         }
       } else {
-        // فك تشفير رسالة الخطأ القادمة من السيرفر
+
         final errorData = jsonDecode(response.body);
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(

@@ -13,7 +13,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   final PageController _controller = PageController();
   int _currentIndex = 0;
 
-  // البيانات الخاصة بالشاشات التعريفية
   final List<Map<String, String>> onboardingData = [
     {
       "title": "مرحباً بك في دوائي",
@@ -38,7 +37,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       backgroundColor: Colors.white,
       body: Stack(
         children: [
-          // محتوى الصفحات
           PageView.builder(
             controller: _controller,
             onPageChanged: (index) {
@@ -51,7 +49,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               return Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  // تم استبدال الأيقونة بصورة AssetImage داخل حاوية دائرية
+
                   Container(
                     height: 300,
                     width: double.infinity,
@@ -64,7 +62,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Image.asset(
                         onboardingData[index]["image"]!,
                         fit: BoxFit.cover,
-                        // في حال لم يجد الصورة يعرض الأيقونة كبديل (Backup)
+
                         errorBuilder: (context, error, stackTrace) {
                           return Center(
                             child: Icon(
@@ -96,14 +94,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             },
           ),
 
-          // النقاط السفلية (Indicators) والزر
+
           Positioned(
             bottom: 50,
             left: 20,
             right: 20,
             child: Column(
               children: [
-                // النقاط
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: List.generate(
@@ -112,7 +109,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                // زر التنقل
                 SizedBox(
                   width: double.infinity,
                   height: 60,
@@ -144,7 +140,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
           ),
 
-          // زر تخطي (Skip)
+
           Positioned(
             top: 50,
             right: 20,

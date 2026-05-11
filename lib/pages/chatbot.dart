@@ -33,7 +33,6 @@ class _ChatBotPageState extends State<ChatBotPage> {
     }
   ];
 
-  // رابط الباك آند الخاص بكِ
   final String _serverUrl = 'https://dawai-backend-production-546b.up.railway.app/chat';
 
   @override
@@ -122,7 +121,7 @@ class _ChatBotPageState extends State<ChatBotPage> {
     });
   }
 
-  // الدالة المسؤولة عن إرسال البيانات واستقبال الرد
+
   Future<void> _sendMessage() async {
     await flutterTts.stop();
     if (_messageController.text.trim().isEmpty) return;
@@ -138,7 +137,6 @@ class _ChatBotPageState extends State<ChatBotPage> {
     _scrollToBottom();
 
     try {
-      // 1. جلب الـ ID الذي تم تخزينه في صفحة الـ Login
       final prefs = await SharedPreferences.getInstance();
       String? userId = prefs.getString('userId') ?? "guest";
 
@@ -150,14 +148,14 @@ class _ChatBotPageState extends State<ChatBotPage> {
         },
         body: jsonEncode({
           "message": userMessage,
-          "user_id": userId, // إرسال الـ ID المخزن مع الرسالة
+          "user_id": userId,
         }),
       ).timeout(const Duration(seconds: 20));
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
 
-        // 2. استخراج الرد من السيرفر بشكل مرن
+
         String botResponse = "";
         if (data is Map) {
           botResponse = (data['response'] ?? data['message'] ?? data['bot'] ?? data.values.first).toString();
@@ -165,7 +163,7 @@ class _ChatBotPageState extends State<ChatBotPage> {
           botResponse = data.toString();
         }
 
-        // 3. تنظيف النص من النجوم والأشكال (الرموز التعبيرية)
+
         botResponse = botResponse.replaceAll('*', '');
         botResponse = botResponse.replaceAll(RegExp(r'[\u{1F600}-\u{1F64F}\u{1F300}-\u{1F5FF}\u{1F680}-\u{1F6FF}\u{1F1E6}-\u{1F1FF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}]', unicode: true), '');
         botResponse = botResponse.trim();

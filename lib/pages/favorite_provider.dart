@@ -15,21 +15,19 @@ class MedicationRecord {
     required this.dateTime,
   });
 
-  // تحويل الكائن إلى Map ليتم حفظه كـ JSON
   Map<String, dynamic> toMap() {
     return {
       'name': name,
-      'uses': reason, // تم توحيد المسمى مع السيرفر لضمان التوافق
+      'uses': reason,
       'side_effects': sideEffects,
       'date_time': dateTime,
     };
   }
 
-  // تحويل الـ Map القادم من JSON إلى كائن MedicationRecord
   factory MedicationRecord.fromMap(Map<String, dynamic> map) {
     return MedicationRecord(
       name: map['name'] ?? '',
-      reason: map['uses'] ?? map['reason'] ?? '', // دعم المسميين لضمان عدم حدوث خطأ
+      reason: map['uses'] ?? map['reason'] ?? '',
       sideEffects: map['side_effects'] ?? map['sideEffects'] ?? '',
       dateTime: map['date_time'] ?? map['dateTime'] ?? '',
     );
@@ -44,19 +42,16 @@ class FavoriteProvider extends ChangeNotifier {
   List<MedicationRecord> get history => _history;
 
   FavoriteProvider() {
-    _loadFromPrefs(); // تحميل المفضلات والهيستوري فور تشغيل التطبيق
+    _loadFromPrefs();
   }
 
-  // --- وظائف الحفظ والاسترجاع ---
 
   Future<void> _saveToPrefs() async {
     final prefs = await SharedPreferences.getInstance();
 
-    // حفظ المفضلات
     String favData = json.encode(_favorites.map((item) => item.toMap()).toList());
     await prefs.setString('my_favorites', favData);
 
-    // حفظ الهيستوري محلياً لضمان بقائه حتى لو لم يتوفر إنترنت
     String historyData = json.encode(_history.map((item) => item.toMap()).toList());
     await prefs.setString('local_history', historyData);
   }
@@ -64,14 +59,12 @@ class FavoriteProvider extends ChangeNotifier {
   Future<void> _loadFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
 
-    // تحميل المفضلات
     String? favData = prefs.getString('my_favorites');
     if (favData != null) {
       List<dynamic> decodedFav = json.decode(favData);
       _favorites = decodedFav.map((item) => MedicationRecord.fromMap(item)).toList();
     }
 
-    // تحميل الهيستوري
     String? histData = prefs.getString('local_history');
     if (histData != null) {
       List<dynamic> decodedHist = json.decode(histData);
@@ -80,8 +73,6 @@ class FavoriteProvider extends ChangeNotifier {
 
     notifyListeners();
   }
-
-  // --- وظائف المفضلات ---
 
   void toggleFavorite(MedicationRecord record) {
     final isExist = _favorites.any((item) => item.name == record.name);
@@ -99,16 +90,10 @@ class FavoriteProvider extends ChangeNotifier {
     return _favorites.any((item) => item.name == record.name);
   }
 
-  // --- وظائف الهيستوري ---
 
   void addToHistory(MedicationRecord record) {
-    // إزالة السجل القديم إذا كان الدواء موجوداً (لإعادة وضعه في البداية كأحدث بحث)
     _history.removeWhere((item) => item.name == record.name);
-
-    // إضافة السجل الجديد
     _history.add(record);
-
-    // الحفظ في الذاكرة المحلية فوراً
     _saveToPrefs();
 
     notifyListeners();
@@ -116,7 +101,7 @@ class FavoriteProvider extends ChangeNotifier {
 
   void clearHistory() {
     _history.clear();
-    _saveToPrefs(); // مسح الذاكرة المخزنة أيضاً
+    _saveToPrefs();
     notifyListeners();
   }
 }
